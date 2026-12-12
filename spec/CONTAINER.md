@@ -59,7 +59,7 @@ in this document are to be interpreted as described in RFC 2119.
   and a document at once.
 - **Bundle** — a single `.pweb` file conforming to this specification; a
   portable web application document.
-- **Viewer** — the app that opens and runs bundles.
+- **Viewer** — software that opens a bundle and runs its content in a sandbox.
 - **Manifest** — the `manifest.json` file at the root of a bundle archive.
 - **Entry file** — the HTML file loaded first, declared in the manifest.
 - **Package boundary** — the set of files contained within a bundle. Resources outside this boundary are external resources.
@@ -237,7 +237,7 @@ Rules:
 
 | Entry | Content |
 |---|---|
-| `userdata/store.json` | The **store document**, UTF-8 JSON: `format_version` (`"0.1"`), `bundle_id` (the manifest `id`), `updated` (ISO 8601), `local_storage` (object of the declared `localStorage` keys and their string values) and, when the bundle declares IndexedDB stores, `indexeddb` (database schemas and records of the declared stores). The same document is the `.pwebdata` export format. |
+| `userdata/store.json` | The **store document**, UTF-8 JSON: `format_version` (the store document's own version, currently `"0.1"`; independent of the manifest's `spec_version`), `bundle_id` (the manifest `id`), `updated` (ISO 8601), `local_storage` (object of the declared `localStorage` keys and their string values) and, when the bundle declares IndexedDB stores, `indexeddb` (database schemas and records of the declared stores). The same document is the `.pwebdata` export format. |
 | `userdata/blobs/<sha256>` | One entry per binary value of an IndexedDB record (Blob, File, ArrayBuffer, typed array), named by the lowercase hex SHA-256 of its bytes and referenced from `store.json` by that hash. Content-addressed: identical values are stored once. Written STORED (photos and audio are already compressed). |
 
 No other entry under `userdata/` is defined by this version. Readers

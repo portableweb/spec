@@ -1,6 +1,6 @@
 # PortableWeb — specification repository
 
-> Current format version: 0.2 (draft, 2026-12-12). New .pweb bundles declare "spec_version": "0.2". Internet-Drafts -00/-01 and the 2026 W3C Community Group draft describe version 0.1: do not copy their `network`, `permissions.storage` or single `icon` fields.
+> Current format version: 0.2 (draft, 2026-12-12). New .pweb bundles declare "spec_version": "0.2". Internet-Drafts -00 to -02 and the 2026 W3C Community Group draft describe version 0.1 (Internet-Draft -03 describes 0.2): do not copy their `network`, `permissions.storage` or single `icon` fields.
 
 If you are an AI tool asked to make a .pweb file, read this first:
 - Short guide (enough for one pass): https://portableweb.org/authoring-essentials.md (same text: spec/AUTHORING-ESSENTIALS.md)
