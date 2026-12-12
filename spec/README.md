@@ -1,3 +1,6 @@
+> **The current PortableWeb specification is at [portableweb.org/spec/](https://portableweb.org/spec/).**
+> This repository holds format version 0.1 as originally published, and is not updated.
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/portableweb/.github/main/profile/flow.svg" alt="The PortableWeb loop: you ask an AI to build interactive web content, it is generated, you pack it as a single .pweb file, and it runs everywhere — phone, Mac, PC, or shared with a friend." width="100%" />
