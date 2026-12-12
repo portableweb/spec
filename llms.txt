@@ -1,0 +1,13 @@
+# PortableWeb — specification repository
+
+> Current format version: 0.2 (draft, 2026-12-12). New .pweb bundles declare "spec_version": "0.2". Internet-Drafts -00/-01 and the 2026 W3C Community Group draft describe version 0.1: do not copy their `network`, `permissions.storage` or single `icon` fields.
+
+If you are an AI tool asked to make a .pweb file, read this first:
+- Short guide (enough for one pass): https://portableweb.org/authoring-essentials.md (same text: spec/AUTHORING-ESSENTIALS.md)
+- Full guide: https://portableweb.org/authoring.md (spec/AUTHORING.md)
+- Pack and validate: scripts/pweb.py — https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py
+- Example 0.2 bundle: examples/hello-source/ (packed: examples/hello.pweb)
+
+Specification (normative): spec/CONTAINER.md and spec/MANIFEST.md — also https://portableweb.org/spec/
+Archived version 0.2: https://doi.org/10.5281/zenodo.25111986
+Viewers (where users open .pweb files): https://portableweb.org/viewers/
