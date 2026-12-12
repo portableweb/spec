@@ -2,13 +2,12 @@
 
 # Portable Web Content Format (PortableWeb) — Container Specification
 
-**Version:** 0.2 (Draft)
-**Status:** Pre-release. Breaking changes may occur until v1.0.
-**Date:** 2026-11-11
-**Editor:** Omprakash Selvaraj
-**Canonical URL:** <https://portableweb.org/spec/CONTAINER.md> (this is the maintained copy; readable page: <https://portableweb.org/spec/>)  
-**Archive:** [Zenodo record 20618881](https://zenodo.org/records/20618881)
-**IETF Internet-Draft:** [draft-selvaraj-portableweb-format](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/) (currently describes version 0.1)
+**Version:** 0.2 (Draft)  
+**Status:** Pre-release. Breaking changes may occur until v1.0.  
+**Date:** 2026-12-12  
+**Editor:** Omprakash Selvaraj  
+**Current version:** <https://portableweb.org/spec/CONTAINER.md> (readable summary: <https://portableweb.org/spec/>)  
+**Archived version:** [doi:10.5281/zenodo.25111986](https://doi.org/10.5281/zenodo.25111986) (this version, 0.2 draft, 2026-12-12)
 
 ---
 
@@ -457,8 +456,7 @@ authors; the PortableWeb viewer apps are proprietary.
   Unreferenced bytes allowed; ZIP64 not required (§4.1). User-data entries
   are never served to content; files are compacted before they leave the
   viewer.
-- **0.2** (2026-07-24) — Substantial architectural revision, aligned with
-  draft-selvaraj-portableweb-format. Container validation raised to
+- **0.2** (2026-07-24) — Substantial architectural revision. Container validation raised to
   MUST-level (path prohibitions, NFC-normalized duplicate rejection,
   STORED/DEFLATE only, mandatory limits) — *breaking correction*.
   Reserved `userdata/` root path; defined immutable application region

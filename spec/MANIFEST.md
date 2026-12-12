@@ -2,13 +2,12 @@
 
 # PortableWeb Manifest Schema
 
-**Version:** 0.2 (Draft)
-**Status:** Pre-release. Breaking changes may occur until v1.0.
-**Date:** 2026-11-11
-**Editor:** Omprakash Selvaraj
-**Canonical URL:** <https://portableweb.org/spec/MANIFEST.md> (this is the maintained copy; readable page: <https://portableweb.org/spec/>)  
-**Archive:** [Zenodo record 20618881](https://zenodo.org/records/20618881)
-**IETF Internet-Draft:** [draft-selvaraj-portableweb-format](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/) (currently describes version 0.1)
+**Version:** 0.2 (Draft)  
+**Status:** Pre-release. Breaking changes may occur until v1.0.  
+**Date:** 2026-12-12  
+**Editor:** Omprakash Selvaraj  
+**Current version:** <https://portableweb.org/spec/MANIFEST.md> (readable summary: <https://portableweb.org/spec/>)  
+**Archived version:** [doi:10.5281/zenodo.25111986](https://doi.org/10.5281/zenodo.25111986) (this version, 0.2 draft, 2026-12-12)
 
 ---
 
@@ -435,9 +434,7 @@ Unknown top-level manifest fields are ignored, and repackaging tools
   recognition outside declared network access. New `viewport.orientation`
   (§9) and range rules for size hints. Custom fields under reverse-domain
   keys (§4.1).
-- **0.2** (2026-07-24) — Aligned with
-  [draft-selvaraj-portableweb-format](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/).
-  `spec_version` is now `"0.2"`. `id` redefined as the package identifier
+- **0.2** (2026-07-24) — `spec_version` is now `"0.2"`. `id` redefined as the package identifier
   with explicit identity/copy semantics (§3.1). Singular `icon`
   deprecated in favor of an `icons` array with Web Application Manifest
   semantics (§5). New optional `short_name`, `lang`, `dir`. New top-level
@@ -454,5 +451,4 @@ Unknown top-level manifest fields are ignored, and repackaging tools
   read-only tier was dropped because a GET can carry data out as well as a
   POST — the limit that protects users is which sites.
 - **0.1** (2026-05-24) — Initial draft. Added `content_type` recommended field
-  and `peers` permission; aligned with
-  [draft-selvaraj-portableweb-format-01](https://www.ietf.org/archive/id/draft-selvaraj-portableweb-format-01.html).
+  and `peers` permission.

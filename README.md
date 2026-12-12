@@ -15,6 +15,7 @@ The specification is published at **[portableweb.org/spec/](https://portableweb.
 [![IETF Internet-Draft](https://img.shields.io/badge/IETF-Internet--Draft-20d6d2?style=flat-square&labelColor=333)](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/)
 [![W3C Community Group](https://img.shields.io/badge/W3C-Community%20Group-005a9c?style=flat-square)](https://www.w3.org/community/portableweb/)
 [![Spec License](https://img.shields.io/badge/spec-CC--BY%204.0-444?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25111986-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.25111986)
 [![Tools License](https://img.shields.io/badge/tools-MIT-444?style=flat-square)](LICENSE)
 
 </div>
@@ -52,6 +53,8 @@ The format is **content-model agnostic**: a game, a journal, a lesson, a present
 | [Readable summary](https://portableweb.org/spec/) | — | The spec as one web page. |
 
 The website and this repository carry the same text; where they ever differ, [portableweb.org/spec/](https://portableweb.org/spec/) is current.
+
+**Cite this version:** Selvaraj, O. *Portable Web Content Format (PortableWeb): Container and Manifest for Portable Web Application Documents*, version 0.2 (draft), 2026-12-12. Zenodo. [doi:10.5281/zenodo.25111986](https://doi.org/10.5281/zenodo.25111986)
 
 ## Make a `.pweb`
 
