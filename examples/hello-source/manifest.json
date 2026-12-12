@@ -1,22 +1,29 @@
 {
-  "spec_version": "0.1",
+  "spec_version": "0.2",
   "id": "org.portableweb.examples.hello",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Hello, PortableWeb",
   "description": "The first example bundle. Demonstrates the minimum valid PortableWeb format and proves that HTML, CSS, and JS work inside a sandboxed bundle.",
   "author": {
     "name": "PortableWeb Project",
     "url": "https://portableweb.org"
   },
-  "created": "2026-05-24T00:00:00Z",
+  "created": "2026-12-12T00:00:00Z",
   "entry": "index.html",
-  "permissions": {
-    "network": false,
-    "camera": false,
-    "microphone": false,
-    "storage": "isolated",
-    "fullscreen": true
-  },
+  "icons": [
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "storage": "none",
   "rights": {
     "copyright": "© 2026 PortableWeb Project",
     "license": "CC0-1.0",

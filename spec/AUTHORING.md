@@ -2,8 +2,7 @@
 
 > **Current version:** <https://portableweb.org/authoring.md>. Fetch that address for the latest text.
 
-> **Status:** informative, not normative. Experimental features are marked
-> *experimental*. Written for an AI model or developer who must produce a
+> **Status:** informative, not normative. Written for an AI model or developer who must produce a
 > working `.pweb` file in one pass. Where this guide and the spec
 > (`CONTAINER.md`, `MANIFEST.md`) disagree, the spec wins. Based on the
 > PortableWeb viewers as of 2026-12-11 (desktop, Android, iOS and
@@ -1525,7 +1524,8 @@ the same `http://localhost` page. Each tab acts as one device.
 > `manifest.permissions` with a justification (use nearby `remember` only
 > when the user asks or the pwebs stay paired by design, like a display
 > and its remote), and handle denial with a
-> visible message. Keep the user's content in `localStorage` keys or
+> visible message. For a camera, list the cameras after access is allowed
+> and let the user pick; the default one may show nothing. Keep the user's content in `localStorage` keys or
 > IndexedDB stores listed under `storage.document` (saved inside the
 > file); list non-sensitive data the user would miss after an update
 > (settings, progress, worthwhile caches) under `storage.retained`;

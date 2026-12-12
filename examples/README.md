@@ -4,11 +4,12 @@ Reference bundles demonstrating the PortableWeb format.
 
 ## hello.pweb
 
-The simplest valid PortableWeb bundle. Three files in a ZIP:
+A minimal PortableWeb bundle (format version 0.2):
 
 - `mimetype` — identifies this as a PortableWeb bundle (uncompressed, first entry)
-- `manifest.json` — bundle metadata (id, version, title, permissions, etc.)
+- `manifest.json` — bundle metadata: `spec_version` `"0.2"`, id, version, title, `created`, icons, `"storage": "none"`
 - `index.html` — the entry page; renders a small welcome with a live clock and a tap-to-count interaction
+- `icons/icon-512.png` (full-bleed, what file managers show) and `icons/icon.svg`
 
 This bundle proves the format end-to-end: container layout, manifest schema,
 HTML/CSS/JS execution in the sandbox.
@@ -28,27 +29,29 @@ unzip hello.pweb -d hello-extracted/
 unzip -p hello.pweb manifest.json
 ```
 
-### Preview it as a regular web page
+### Open it
 
-Until the PortableWeb viewer ships, you can preview the contents in any browser:
+Open it with a PortableWeb viewer from [portableweb.org/viewers](https://portableweb.org/viewers/).
+To preview the contents in a browser instead:
 
 ```bash
 unzip hello.pweb -d /tmp/hello && open /tmp/hello/index.html
 ```
 
-(Note: this bypasses the sandbox the viewer will enforce. Treat it as a
-preview only.)
+(This bypasses the viewer's sandbox. Treat it as a preview only.)
 
 ### Build it yourself
 
 The unpacked source is in `hello-source/`. To rebuild the bundle:
 
 ```bash
-../scripts/build-pweb.sh hello-source hello.pweb
+python3 ../scripts/pweb.py pack hello-source hello.pweb
+python3 ../scripts/pweb.py validate hello.pweb
 ```
 
-The build script enforces the correct ZIP layout (mimetype first, uncompressed,
-no extra fields).
+`pweb.py` validates the manifest and writes the correct ZIP layout (mimetype
+first, uncompressed, no extra fields). `../scripts/build-pweb.sh` does the
+layout only, with `zip`.
 
 ## More examples coming
 

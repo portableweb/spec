@@ -325,8 +325,12 @@ def check_manifest(b):
 
     if not re.fullmatch(r"\d+\.\d+", str(m.get("spec_version", ""))):
         b.errors.append('spec_version must be "MAJOR.MINOR" (use "0.2")')
+    elif str(m.get("spec_version")) == "0.1":
+        b.warnings.append('spec_version "0.1" is the old format: write "0.2" (https://portableweb.org/authoring-essentials.md)')
     if not ID_RE.match(str(m.get("id", ""))):
         b.errors.append("id must be lowercase reverse-domain, e.g. org.example.my-app")
+    elif re.match(r"^(org|com|net)\.example\.", str(m.get("id"))):
+        b.warnings.append("id uses example.* (for documentation only): use a domain you control, or me.<name>.<app>")
     if not SEMVER_RE.match(str(m.get("version", ""))):
         b.errors.append("version must be SemVer, e.g. 1.0.0")
     title = m.get("title")
@@ -352,6 +356,8 @@ def check_manifest(b):
             b.warnings.append(f"unknown permission {k!r} (ignored by viewers)")
         if k in ("internet.read", "internet.write", "network"):
             b.warnings.append(f"{k!r} is deprecated; write \"internet\"")
+        if k == "storage":
+            b.warnings.append('permissions.storage is the old 0.1 form: use the top-level "storage" declaration')
         if k == "internet" and isinstance(v, dict) and "origins" in v:
             for o in v["origins"] if isinstance(v["origins"], list) else []:
                 if not isinstance(o, str) or o.strip() == "*" or "/" in o.replace("https://", "").replace("http://", ""):
@@ -360,6 +366,9 @@ def check_manifest(b):
             b.warnings.append("internet has no origins list (any site); list the sites if you can")
         if v is True or (isinstance(v, dict) and not v.get("justification")):
             b.warnings.append(f"permission {k!r} has no justification; the user sees it")
+
+    if "icon" in m and "icons" not in m:
+        b.warnings.append('"icon" is the old 0.1 form: use "icons" with a 512x512 PNG')
 
     storage = m.get("storage")
     if isinstance(storage, dict):
