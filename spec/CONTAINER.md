@@ -415,6 +415,11 @@ The specification tools and example bundles in the spec repository are
 licensed under the MIT License. Viewer applications are licensed by their
 authors; the PortableWeb viewer apps are proprietary.
 
+PortableWeb™ and the PortableWeb icon are trademarks of Omprakash Selvaraj.
+Patent applications are pending (U.S. Application No. 64/217,371); this
+licence covers the text of the specification, not patents. Copyright,
+licences, trademarks and patents: <https://portableweb.org/legal/>.
+
 ## 14. Changelog
 
 - **0.2, unreleased revisions** (2026-12-11, latest) — Public edition

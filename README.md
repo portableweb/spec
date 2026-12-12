@@ -103,6 +103,9 @@ The format is still in **draft**, which is when feedback shapes it most. **Open 
 
 - **Specification text** (`spec/`) — [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Tools and examples** in this repository — [MIT](LICENSE).
+- **Trademarks** — PortableWeb™ and the PortableWeb icon are trademarks of Omprakash Selvaraj.
+- **Patents** — patent applications pending (U.S. Application No. 64/217,371). The CC BY 4.0 licence covers the specification text, not patents.
+- Details: [portableweb.org/legal/](https://portableweb.org/legal/)
 
 <div align="center">
 <br />
