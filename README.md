@@ -1,9 +1,6 @@
-> **The current PortableWeb specification is at [portableweb.org/spec/](https://portableweb.org/spec/).**
-> This repository holds format version 0.1 as originally published, and is not updated.
-
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/portableweb/.github/main/profile/flow.svg" alt="The PortableWeb loop: you ask an AI to build interactive web content, it is generated, you pack it as a single .pweb file, and it runs everywhere — phone, Mac, PC, or shared with a friend." width="100%" />
+<img src="https://portableweb.org/flow.svg" alt="The PortableWeb loop: you ask an AI to build interactive web content, it is generated, you pack it as a single .pweb file, and it runs everywhere — phone, Mac, PC, or shared with a friend." width="100%" />
 
 <br /><br />
 
@@ -11,14 +8,14 @@
 
 **The format spec for `.pweb`: one self-contained file for interactive content built with web technology — runs on any device, fully offline.**
 
-This repository holds the **specification**, **reference examples**, and the **IETF draft source**. For the project's story and the web app, visit **[portableweb.org](https://portableweb.org)**.
+The specification is published at **[portableweb.org/spec/](https://portableweb.org/spec/)**. This repository carries the same text as Markdown, the IETF Internet-Draft sources, examples and the `pweb.py` tool.
 
 [![Website](https://img.shields.io/badge/portableweb.org-0b0b15?style=flat-square&labelColor=0b0b15&color=7c3aed)](https://portableweb.org)
-[![Spec](https://img.shields.io/badge/spec-v0.1%20draft-9f67f5?style=flat-square)](spec/)
+[![Spec](https://img.shields.io/badge/spec-v0.2%20draft-9f67f5?style=flat-square)](https://portableweb.org/spec/)
 [![IETF Internet-Draft](https://img.shields.io/badge/IETF-Internet--Draft-20d6d2?style=flat-square&labelColor=333)](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/)
 [![W3C Community Group](https://img.shields.io/badge/W3C-Community%20Group-005a9c?style=flat-square)](https://www.w3.org/community/portableweb/)
 [![Spec License](https://img.shields.io/badge/spec-CC--BY%204.0-444?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
-[![Code License](https://img.shields.io/badge/code-MIT-444?style=flat-square)](LICENSE)
+[![Tools License](https://img.shields.io/badge/tools-MIT-444?style=flat-square)](LICENSE)
 
 </div>
 
@@ -26,99 +23,83 @@ This repository holds the **specification**, **reference examples**, and the **I
 
 ## What is PortableWeb?
 
-A **PortableWeb bundle** (`.pweb`) packages the HTML, CSS, JavaScript, and media of an interactive experience into **one file**. A compatible viewer opens it in its own sandboxed window — on desktop, mobile, or anywhere — entirely offline, with no deployment, no Web origin, and no browser required.
+Anyone can now create an **application** by describing it to an AI in plain language. Documents, spreadsheets and presentations have had their file formats for decades; applications made this way have none. **PortableWeb is that format.**
 
-It behaves like a document: save it, copy it, email it, archive it. The format is **content-model agnostic** — a bundle can hold a game, a presentation, a simulation, a 3D experience, a scientific model, a report, or a book.
+A `.pweb` file is a **portable web application document**: one file that is both an application and a document. It packages the HTML, CSS, JavaScript and media of an interactive experience; it runs offline in a PortableWeb viewer, sandboxed; and it is kept, copied, shared and archived like a document — with its user's data inside.
 
-> Looking for the **normative text**? It lives in [`ietf/`](ietf/) and is published as an IETF Internet-Draft: **[draft-selvaraj-portableweb-format](https://www.ietf.org/archive/id/draft-selvaraj-portableweb-format-01.html)**. This README is a map, not the spec itself.
+The format is **content-model agnostic**: a game, a journal, a lesson, a presentation, a field tool, a report or a simulation are all bundles.
 
 ## The format at a glance
 
 |                         |                                                                            |
 | ----------------------- | -------------------------------------------------------------------------- |
 | **File extension**      | `.pweb`                                                                    |
-| **Media type**          | `application/vnd.portableweb+zip`                                          |
+| **Media type**          | `application/vnd.portableweb+zip` (IANA-registered)                        |
 | **Container**           | ZIP (with a `mimetype` entry as the first, uncompressed file — as in EPUB) |
 | **Required inside**     | `mimetype`, `manifest.json`, and an HTML entry file                        |
-| **Default permissions** | Deny-by-default (only scoped storage and fullscreen on)                    |
-| **Identifiable**        | From the first ~80 bytes, without unpacking                                |
+| **User data**           | Declared keys saved inside the file, under `userdata/`                     |
+| **Permissions**         | Declared in the manifest; everything else denied                           |
+| **Page APIs**           | Standard web APIs, plus `navigator.portableweb` (`app`, `viewer`, `nearby`) |
+
+## Documents
+
+| Document | Status | What it is |
+| --- | --- | --- |
+| [CONTAINER.md](spec/CONTAINER.md) · [web](https://portableweb.org/spec/CONTAINER.md) | Draft 0.2 | The file: ZIP layout, `mimetype`, validation, the user-data region and saved changes. |
+| [MANIFEST.md](spec/MANIFEST.md) · [web](https://portableweb.org/spec/MANIFEST.md) | Draft 0.2 | `manifest.json`: fields, storage declaration, permissions, page interface. |
+| [AUTHORING-ESSENTIALS.md](spec/AUTHORING-ESSENTIALS.md) · [web](https://portableweb.org/authoring-essentials.md) | Informative | Everything needed to build a working `.pweb` in one pass — **start here if you are an AI tool**. |
+| [AUTHORING.md](spec/AUTHORING.md) · [web](https://portableweb.org/authoring.md) | Informative | The full guide for AI tools and developers: sandbox, permissions, storage, phones, nearby, editing, packing, checklist. |
+| [Readable summary](https://portableweb.org/spec/) | — | The spec as one web page. |
+
+The website and this repository carry the same text; where they ever differ, [portableweb.org/spec/](https://portableweb.org/spec/) is current.
+
+## Make a `.pweb`
+
+```bash
+python3 scripts/pweb.py pack my-app/ my-app.pweb      # validates, then packs
+python3 scripts/pweb.py validate my-app.pweb          # errors and warnings
+python3 scripts/pweb.py bump my-app/ minor            # raise version, date it
+```
+
+[`scripts/pweb.py`](scripts/pweb.py) is one Python file with no dependencies (raw: `https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py`). To open a `.pweb`, get a viewer at **[portableweb.org/viewers](https://portableweb.org/viewers/)**.
 
 ## Repository layout
 
 ```text
 .
-├── spec/         The specification documents — start here
-│   ├── README.md     Index + roadmap of all spec documents
-│   ├── CONTAINER.md  The file format: ZIP layout, mimetype, required entries
-│   └── MANIFEST.md   The manifest.json schema: required & optional fields
-├── ietf/         The IETF Internet-Draft source (kramdown-rfc)
-├── examples/     Runnable reference bundles
-│   ├── hello.pweb        The simplest valid bundle
-│   └── hello-source/     Its unpacked source, ready to rebuild
+├── spec/         The specification (same text as portableweb.org/spec/)
+│   ├── CONTAINER.md
+│   ├── MANIFEST.md
+│   ├── AUTHORING-ESSENTIALS.md
+│   └── AUTHORING.md
+├── ietf/         IETF Internet-Draft sources (kramdown-rfc), frozen per revision
+├── examples/     Reference bundles
 ├── scripts/
-│   └── build-pweb.sh     Packs a folder into a spec-correct .pweb
-└── LICENSE       MIT (covers the tooling/code in this repo)
+│   ├── pweb.py           Pack, unpack, validate, hash, bump
+│   └── build-pweb.sh     Packs a folder into a .pweb (shell)
+└── LICENSE       MIT for the tools and examples; the spec is CC-BY 4.0
 ```
-
-## Start here
-
-1. **Read the spec** — [`spec/CONTAINER.md`](spec/CONTAINER.md) for the file format, then [`spec/MANIFEST.md`](spec/MANIFEST.md) for the manifest schema. The [`spec/README.md`](spec/README.md) index lists everything, including the planned companion specs.
-2. **Inspect a real bundle** — a `.pweb` is just a ZIP:
-   ```bash
-   unzip -lv examples/hello.pweb        # list contents
-   unzip -p  examples/hello.pweb manifest.json   # read one file
-   ```
-3. **Preview it** (bypasses the viewer sandbox — preview only):
-   ```bash
-   unzip examples/hello.pweb -d /tmp/hello && open /tmp/hello/index.html
-   ```
-4. **Build your own** from a folder:
-   ```bash
-   scripts/build-pweb.sh examples/hello-source my-bundle.pweb
-   ```
-   The script enforces the correct ZIP layout (mimetype first, uncompressed, no extra fields).
-
-## Specification documents
-
-| Document                          | Status    | Description                                                 |
-| --------------------------------- | --------- | ----------------------------------------------------------- |
-| [CONTAINER.md](spec/CONTAINER.md) | Draft 0.1 | The file format: ZIP layout, `mimetype`, required entries.  |
-| [MANIFEST.md](spec/MANIFEST.md)   | Draft 0.1 | The `manifest.json` schema: required and optional fields.   |
-| `SANDBOX.md`                      | Planned   | The runtime sandbox and permission-enforcement model.       |
-| `RUNTIME-PROFILE.md`              | Planned   | The frozen subset of HTML/CSS/JS allowed per spec version.  |
-| `STORAGE.md`                      | Planned   | Storage isolation, quotas, export/import, snapshot bundles. |
-| `SIGNING.md`                      | Planned   | Optional cryptographic signing of bundles.                  |
-| `COMMS.md`                        | Planned   | Inter-bundle communication over local channels (`peers`).   |
-
-## Status & roadmap
-
-> ⚠️ **Pre-release.** This is **v0.1 (draft)** — the container and manifest only. Breaking changes may occur until v1.0.
-
-- **v0.1** — Container and manifest _(this release)_
-- **v0.2** — Add `SANDBOX` and `RUNTIME-PROFILE`; first viewer reference implementation
-- **v0.3 – v0.9** — Iterate on real-world usage; gather feedback from early adopters
-- **v1.0** — Stable spec. From v1.0 onward, every bundle stays renderable forever; new features ship in v1.x / v2.x without breaking v1.0 bundles.
 
 ## Standards, built in the open
 
-- 🌐 **[W3C Community Group](https://www.w3.org/community/portableweb/)** — _Portable Web Content Format CG._ Container, manifest, viewer conformance, storage, and a permission-gated offline peer-to-peer channel. Anyone may join; W3C membership is not required.
-- 📜 **[IETF Internet-Draft](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/)** — `draft-selvaraj-portableweb-format` defines the container, manifest schema, security considerations, and the `application/vnd.portableweb+zip` media type.
+- 🌐 **[W3C Community Group](https://www.w3.org/community/portableweb/)** — *Portable Web Content Format CG*. Anyone may join; W3C membership is not required.
+- 📜 **[IETF Internet-Draft](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/)** — `draft-selvaraj-portableweb-format` (currently describes version 0.1; version 0.2 follows in a later revision).
 
 ## Contributing
 
-The format is still in **draft**, which is exactly when feedback shapes it most.
+The format is still in **draft**, which is when feedback shapes it most. **Open an issue** with questions, ambiguities or proposals, build a `.pweb` and share it, or [join the W3C CG](https://www.w3.org/community/portableweb/join).
 
-- 🐛 **Open an issue** — questions, ambiguities, and proposals are all welcome.
-- 🔧 **Send a PR** — corrections and clarifications to the spec, new examples, or tooling.
-- 🧪 **Build a `.pweb`** and share it — real-world usage drives the spec far more than theory. If you make something interesting, add it to [`examples/`](examples/) via PR.
-- 🌐 **[Join the W3C CG](https://www.w3.org/community/portableweb/join)** to help standardize it.
+## History
+
+- **2026-05** — PortableWeb and the `.pweb` format created by **Omprakash Selvaraj**.
+- **2026-11-25** — The term **Portable Web Application Document** (*application document*), for a single file that is both an application and a document, coined by **Omprakash Selvaraj**.
 
 ## License
 
-- **Specification text** — [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt with attribution.
-- **Code & tooling** in this repo — [MIT](LICENSE).
+- **Specification text** (`spec/`) — [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Tools and examples** in this repository — [MIT](LICENSE).
 
 <div align="center">
 <br />
-<sub><a href="https://portableweb.org">portableweb.org</a> · <a href="https://www.w3.org/community/portableweb/">W3C CG</a> · <a href="https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/">IETF Draft</a></sub>
+<sub><a href="https://portableweb.org">portableweb.org</a> · <a href="https://portableweb.org/spec/">Specification</a> · <a href="https://www.w3.org/community/portableweb/">W3C CG</a> · <a href="https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/">IETF Draft</a></sub>
 </div>
