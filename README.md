@@ -8,7 +8,7 @@
 
 **The format spec for `.pweb`: one self-contained file for interactive content built with web technology — runs on any device, fully offline.**
 
-> **Current format version: 0.2 (draft, 2026-12-12).** New bundles declare `"spec_version": "0.2"`. Internet-Drafts -00 to -02 and the 2026 W3C Community Group draft describe version 0.1; Internet-Draft -03 describes 0.2 — don't build from them. **AI tools:** read [portableweb.org/authoring-essentials.md](https://portableweb.org/authoring-essentials.md) (also [spec/AUTHORING-ESSENTIALS.md](spec/AUTHORING-ESSENTIALS.md)).
+> **Current format version: 0.2 (draft, 2026-12-12).** New bundles declare `"spec_version": "0.2"`. Internet-Draft -03 describes 0.2. Internet-Drafts -00 to -02 and the 2026 W3C Community Group draft describe version 0.1 — don't build from those. **AI tools:** read [portableweb.org/authoring-essentials.md](https://portableweb.org/authoring-essentials.md) (also [spec/AUTHORING-ESSENTIALS.md](spec/AUTHORING-ESSENTIALS.md)).
 
 The specification is published at **[portableweb.org/spec/](https://portableweb.org/spec/)**. This repository carries the same text as Markdown, the IETF Internet-Draft sources, examples and the `pweb.py` tool.
 
