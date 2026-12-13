@@ -8,7 +8,7 @@
 
 **The format spec for `.pweb`: one self-contained file for interactive content built with web technology — runs on any device, fully offline.**
 
-> **Current format version: 0.2 (draft, 2026-12-12).** New bundles declare `"spec_version": "0.2"`. Internet-Draft -03 describes 0.2. Internet-Drafts -00 to -02 and the 2026 W3C Community Group draft describe version 0.1 — don't build from those. **AI tools:** read [portableweb.org/authoring-essentials.md](https://portableweb.org/authoring-essentials.md) (also [spec/AUTHORING-ESSENTIALS.md](spec/AUTHORING-ESSENTIALS.md)).
+> **Current format version: 0.2 (draft, 2026-12-12).** New bundles declare `"spec_version": "0.2"`. Internet-Draft -03 describes 0.2. Internet-Drafts -00 to -02 and the 2026 W3C Community Group draft describe version 0.1 — don't build from those. **AI tools:** read [portableweb.org/authoring-essentials.md](https://portableweb.org/authoring-essentials.md) (also [spec/AUTHORING-ESSENTIALS.md](spec/AUTHORING-ESSENTIALS.md)), or install the [PortableWeb skill](skills/).
 
 The specification is published at **[portableweb.org/spec/](https://portableweb.org/spec/)**. This repository carries the same text as Markdown, the IETF Internet-Draft sources, examples and the `pweb.py` tool.
 
@@ -53,6 +53,7 @@ The format is **content-model agnostic**: a game, a journal, a lesson, a present
 | [AUTHORING-ESSENTIALS.md](spec/AUTHORING-ESSENTIALS.md) · [web](https://portableweb.org/authoring-essentials.md) | Informative | Everything needed to build a working `.pweb` in one pass — **start here if you are an AI tool**. |
 | [AUTHORING.md](spec/AUTHORING.md) · [web](https://portableweb.org/authoring.md) | Informative | The full guide for AI tools and developers: sandbox, permissions, storage, phones, nearby, editing, packing, checklist. |
 | [Readable summary](https://portableweb.org/spec/) | — | The spec as one web page. |
+| [skills/portableweb](skills/) · [zip](https://portableweb.org/ai/portableweb.zip) | Informative | An Agent Skill for AI tools: the guides, the spec and `pweb.py` in one installable folder. |
 
 The website and this repository carry the same text; where they ever differ, [portableweb.org/spec/](https://portableweb.org/spec/) is current.
 
@@ -79,6 +80,7 @@ python3 scripts/pweb.py bump my-app/ minor            # raise version, date it
 │   └── AUTHORING.md
 ├── ietf/         IETF Internet-Draft sources (kramdown-rfc), frozen per revision
 ├── examples/     Reference bundles
+├── skills/       The PortableWeb Agent Skill for AI tools (generated from spec/ and scripts/)
 ├── scripts/
 │   ├── pweb.py           Pack, unpack, validate, hash, bump
 │   └── build-pweb.sh     Packs a folder into a .pweb (shell)

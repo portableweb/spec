@@ -7,6 +7,7 @@ If you are an AI tool asked to make a .pweb file, read this first:
 - Full guide: https://portableweb.org/authoring.md (spec/AUTHORING.md)
 - Pack and validate: scripts/pweb.py — https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py
 - Example 0.2 bundle: examples/hello-source/ (packed: examples/hello.pweb)
+- Agent Skill (the guides, the spec and pweb.py in one folder): skills/portableweb/ — zip: https://portableweb.org/ai/portableweb.zip
 
 Specification (normative): spec/CONTAINER.md and spec/MANIFEST.md — also https://portableweb.org/spec/
 Archived version 0.2: https://doi.org/10.5281/zenodo.25111986
