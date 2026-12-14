@@ -493,6 +493,8 @@ def cmd_pack(src, out, keep_userdata=False):
         if key in nfc:
             die(f"look-alike file names (equal after Unicode NFC): {nfc[key]!r} and {rel!r} — rename one")
         nfc[key] = rel
+    if os.path.dirname(out):
+        os.makedirs(os.path.dirname(out), exist_ok=True)   # e.g. a new packed/ folder
     tmp = out + ".tmp"
     with zipfile.ZipFile(tmp, "w") as z:
         info = zipfile.ZipInfo("mimetype", date_time=FIXED_TIME)
