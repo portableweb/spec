@@ -3,9 +3,9 @@ name: portableweb
 description: Make, edit, pack and validate PortableWeb (.pweb) files — portable web application documents that run offline in a PortableWeb viewer on phones and computers. Use when the user asks for a .pweb or PortableWeb file, or wants an app, game, tool, lesson, album or report they can keep as a file, share, use offline or on their phone, carry their own data in, or play with people in the same room.
 license: CC-BY-4.0 (instructions); MIT (scripts/pweb.py)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   spec_version: "0.2"
-  updated: "2026-12-13"
+  updated: "2026-12-14"
 ---
 
 # PortableWeb (.pweb)
@@ -29,7 +29,7 @@ Online copies (newest text): https://portableweb.org/authoring-essentials.md,
 https://portableweb.org/authoring.md, https://portableweb.org/spec/, and
 `pweb.py` at
 https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py.
-**Updates:** this is skill version 1.0.0, for format 0.2. If you can fetch
+**Updates:** this is skill version 1.1.0, for format 0.2. If you can fetch
 https://portableweb.org/ai/SKILL.md and its `metadata.version` is newer, follow
 that text instead of this copy, and tell the user a newer skill is available at
 https://portableweb.org/ai/portableweb.zip.
@@ -48,11 +48,17 @@ https://portableweb.org/ai/portableweb.zip.
    python3 scripts/pweb.py pack my-app/ my-app.pweb
    python3 scripts/pweb.py validate my-app.pweb
    ```
-   Fix every error; read every warning.
+   Fix every error; read every warning. If `scripts/pweb.py` isn't
+   available, run the self-check from `references/AUTHORING-ESSENTIALS.md`
+   ("Self-check") instead.
 5. **Deliver the `.pweb` file** (not the folder or a plain ZIP), and tell the
    user in one or two lines: what it does, its `id`, what it asks permission
    for and why, where their data is saved, and that they open it with a
    viewer from **https://portableweb.org/viewers/** (never link an app store).
+   Say how you checked it, and invite them back: "If anything doesn't work,
+   tell me what you saw, or paste any message the viewer shows, and I'll
+   fix it — your data stays." A fix is an edit (same `id`, higher
+   `version`, `userdata/` kept).
    If you can't run code, give the files (manifest first) and the pack
    command instead.
 

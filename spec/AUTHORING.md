@@ -96,7 +96,9 @@ The deliverable is **one `.pweb` file**, packed and validated (§12):
 - **If you can run code and attach files** (most chat tools with code
   execution): write the bundle folder, pack it with `pweb.py` (Appendix B,
   or the full tool at <https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py>), run `pweb.py validate`, and
-  attach the `.pweb`. Don't attach the folder or a ZIP of it.
+  attach the `.pweb`. Don't attach the folder or a ZIP of it. If your
+  sandbox can't download `pweb.py`, run the self-check in Appendix E
+  instead.
 - **If you can't run code:** give the files (manifest first, then
   `index.html`, then the rest) and the one-line pack command from §12, so
   the user can pack it themselves.
@@ -142,7 +144,18 @@ change:
 > Made **Trip Journal 1.0.0** (`id`: `me.ada.trip-journal`). Your entries
 > and photos are saved inside the file; theme and text size stay on this
 > device. It asks for the camera (to add photos) and location (to tag
-> entries). No internet access.
+> entries). No internet access. Checked with `pweb.py validate`. Open it
+> with a PortableWeb viewer; if anything doesn't work, tell me what you saw
+> (or paste any message the viewer shows) and I'll fix it — your entries
+> stay.
+
+Always say how you checked the file (`pweb.py validate` or the Appendix E
+self-check), and invite the user back with whatever they saw: neither
+check runs the app, so the user opening it in a viewer is the real test.
+A fix is an edit (§11): same `id`, higher `version`, `userdata/` kept. If
+the problem is in the viewer itself (it crashes, or a capability that is
+declared and allowed still fails), point them to
+https://portableweb.org/viewers/ to report it.
 
 ### 2.4 When the user brings back a `.pweb` to change
 
@@ -1280,6 +1293,10 @@ python3 pweb.py bump my-app/ minor                        # 1.2.0 -> 1.3.0
 warns about remote scripts, `eval`, iframes, service workers, a missing
 512 px icon, undeclared capabilities and risky storage patterns.
 
+**Self-check** (Appendix E): when your sandbox can't download `pweb.py`,
+paste and run it; it checks what most often goes wrong and agrees with
+`pweb.py` on errors.
+
 **B. Shell (`zip`)**, when nothing else is available:
 
 ```sh
@@ -1297,7 +1314,9 @@ my-app.pweb | head -5` lists `mimetype` first.
 
 ## 13. Checklist before you hand over a bundle
 
-- [ ] It's **one `.pweb` file**, and `pweb.py validate` shows no errors.
+- [ ] It's **one `.pweb` file**, and `pweb.py validate` (or the Appendix E
+      self-check) shows no errors; you told the user which one you ran and
+      invited them to come back with anything that doesn't work.
 - [ ] `mimetype` is first, stored, and exactly `application/vnd.portableweb+zip`.
 - [ ] `manifest.json` has `spec_version`, a unique lowercase reverse-domain
       `id` (not `org.example.*`), a SemVer `version`, `title`, and an
@@ -1536,5 +1555,67 @@ the same `http://localhost` page. Each tab acts as one device.
 > `version` (patch fixes, minor features, major data changes, migrating
 > data), and tell the user the new version and that updating clears
 > sign-ins and on-device data except retained keys. Validate with
-> `pweb.py validate` before handing it over, and tell the user the `id`,
-> what it asks permission for, and where their data is saved.
+> `pweb.py validate` (or, offline, the self-check from portableweb.org/authoring.md
+> Appendix E) before handing it over, and tell the user the `id`, what it
+> asks permission for, where their data is saved, and that they can come
+> back with anything that doesn't work in the viewer.
+
+---
+
+## Appendix E — self-check without downloads
+
+For sandboxes with no internet, where `pweb.py` can't be fetched. Save as
+`selfcheck.py`, run `python3 selfcheck.py my-app.pweb`. Standard library
+only. It checks the container (`mimetype` first, stored, exact text, no
+extra field), the manifest (`spec_version` "0.2", `id`, `version`,
+`title`, `entry`, icons, no bare `"*"` in storage) and the code (remote
+scripts and stylesheets, iframes, `eval`, `alert`, capabilities used but
+not declared). `pweb.py validate` checks more; the two agree on errors,
+except that this one treats `spec_version` "0.1" as an error (write 0.2).
+
+```python
+import json, re, sys, zipfile
+z = zipfile.ZipFile(sys.argv[1]); names = set(z.namelist()); err, warn = [], []
+first = z.infolist()[0]
+if first.filename != "mimetype": err.append("mimetype must be the first entry")
+elif first.compress_type != zipfile.ZIP_STORED: err.append("mimetype must be stored, not compressed")
+else:
+    z.fp.seek(first.header_offset + 28)
+    if int.from_bytes(z.fp.read(2), "little"): err.append("mimetype must have no extra field")
+    if z.read("mimetype") != b"application/vnd.portableweb+zip": err.append("mimetype text must be exactly application/vnd.portableweb+zip")
+try: m = json.loads(z.read("manifest.json"))
+except Exception as e: sys.exit(f"error: manifest.json missing or not JSON ({e})")
+if str(m.get("spec_version")) != "0.2": err.append('spec_version must be "0.2"')
+mid = str(m.get("id", ""))
+if not re.fullmatch(r"[a-z0-9]+(\.[a-z0-9-]+)+", mid): err.append("id must be lowercase reverse-domain")
+elif re.match(r"(org|com|net)\.example\.", mid): warn.append("id uses example.*: use a domain the user controls or me.<name>.<app>")
+if not re.fullmatch(r"\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)*", str(m.get("version", ""))): err.append("version must be SemVer, e.g. 1.0.0")
+if not 1 <= len(str(m.get("title") or "")) <= 200: err.append("title must be 1-200 characters")
+if m.get("entry") not in names: err.append("entry file is missing from the bundle")
+if "created" not in m: warn.append('no "created" date (ISO 8601, when this version was made)')
+icons = m.get("icons") or []
+err += [f"icon {i.get('src')} is missing" for i in icons if i.get("src") not in names]
+if not any("512" in str(i.get("sizes")) and str(i.get("src")).lower().endswith(".png") for i in icons): warn.append("no 512x512 PNG icon")
+for sec in ("document", "retained"):
+    for pats in ((m.get("storage") or {}) if isinstance(m.get("storage"), dict) else {}).get(sec, {}).values():
+        if "*" in pats: err.append(f'storage.{sec}: a bare "*" is not allowed')
+perms = m.get("permissions") or {}
+warn += [f"permission {k} has no justification" for k, v in perms.items() if v is True or (isinstance(v, dict) and not v.get("justification"))]
+uses = {"camera": r"getUserMedia\s*\(\s*\{[^}]*video", "microphone": r"getUserMedia\s*\(\s*\{[^}]*audio",
+        "geolocation": r"navigator\.geolocation", "nearby": r"portableweb\??\.\s*nearby",
+        "internet": r"\bfetch\s*\(\s*['\"`]https?://|new\s+WebSocket\s*\(\s*['\"`]wss?://|XMLHttpRequest",
+        "notifications": r"\bNotification\b", "clipboard_read": r"clipboard\s*\.\s*read(Text)?\s*\("}
+for n in sorted(names):
+    if n.startswith("userdata/") or not re.search(r"\.(html?|m?js|css)$", n, re.I): continue
+    t = z.read(n).decode("utf-8", "replace")
+    if re.search(r"<script[^>]+src\s*=\s*['\"](https?:)?//", t, re.I): warn.append(f"{n}: remote script never loads; bundle it locally")
+    if re.search(r"<link[^>]+href\s*=\s*['\"](https?:)?//", t, re.I): warn.append(f"{n}: remote stylesheet or font; bundle it locally")
+    if re.search(r"<iframe\b", t, re.I): warn.append(f"{n}: <iframe> is not allowed")
+    if re.search(r"\beval\s*\(|new\s+Function\s*\(", t): warn.append(f"{n}: eval / new Function is blocked")
+    if re.search(r"(?:\bwindow\.|(?<![\w$.]))(?:alert|confirm|prompt)\s*\(", t): warn.append(f"{n}: use an in-page <dialog>, not alert/confirm/prompt")
+    warn += [f"{n}: uses {p} but the manifest doesn't declare it" for p, rx in uses.items() if p not in perms and re.search(rx, t)]
+for e in err: print("error:  ", e)
+for w in dict.fromkeys(warn): print("warning:", w)
+print("self-check:", "FAILED" if err else "ok", f"({len(err)} errors, {len(set(warn))} warnings) — the full check is pweb.py")
+sys.exit(1 if err else 0)
+```

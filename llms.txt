@@ -6,6 +6,8 @@ If you are an AI tool asked to make a .pweb file, read this first:
 - Short guide (enough for one pass): https://portableweb.org/authoring-essentials.md (same text: spec/AUTHORING-ESSENTIALS.md)
 - Full guide: https://portableweb.org/authoring.md (spec/AUTHORING.md)
 - Pack and validate: scripts/pweb.py — https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py
+- No internet in your sandbox: run the self-check printed in spec/AUTHORING-ESSENTIALS.md ("Self-check") instead
+- After handing over a .pweb: say how you checked it, and invite the user to come back with anything that doesn't work in the viewer (fix = same id, higher version, userdata/ kept)
 - Example 0.2 bundle: examples/hello-source/ (packed: examples/hello.pweb)
 - Agent Skill (the guides, the spec and pweb.py in one folder): skills/portableweb/ — zip: https://portableweb.org/ai/portableweb.zip
 

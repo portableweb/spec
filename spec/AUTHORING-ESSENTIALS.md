@@ -26,7 +26,8 @@ room**. It needs no server, no account and no app store.
 
 - **One `.pweb` file**, packed and validated. If you can run code: write the
   folder, pack it (below), validate, and attach the `.pweb` — not the folder
-  or a ZIP. If you can't: give the files (manifest first) and the pack
+  or a ZIP. If your sandbox can't download `pweb.py`, check the file with
+  the **self-check** below instead. If you can't: give the files (manifest first) and the pack
   command, so the user can pack it.
 - **As few files as practical.** One `index.html` with inline CSS and JS is
   fine. Every library and font must be a local file.
@@ -35,6 +36,11 @@ room**. It needs no server, no account and no app store.
   saved inside the file" or "scores stay on this device"). To open it they
   need a PortableWeb viewer: **portableweb.org/viewers** (link there, never
   to an app store).
+- **Say how you checked it** (`pweb.py validate`, or the self-check), and
+  **invite them back**: "If anything doesn't work, tell me what you saw, or
+  paste any message the viewer shows, and I'll fix it — your data stays."
+  Neither check runs the app; opening it in a viewer is the real test. A
+  fix is an edit: same `id`, higher `version`, `userdata/` kept (below).
 - **Ask at most two or three questions**, only when the answer changes what
   you build: content inside the file or on the device? one device or several
   nearby? which website, if it needs live data? Otherwise choose and say what
@@ -237,6 +243,60 @@ zip -X -0 ../my-app.pweb mimetype
 zip -X -r ../my-app.pweb . -x mimetype -x '.*' -x '__MACOSX/*'
 ```
 
+### Self-check (when you can't download `pweb.py`)
+
+Many code sandboxes have no internet. Save this as `selfcheck.py` and run
+`python3 selfcheck.py my-app.pweb`: it checks what most often goes wrong
+(no downloads, standard library only). `pweb.py validate` does more, and
+the two agree on errors.
+
+```python
+import json, re, sys, zipfile
+z = zipfile.ZipFile(sys.argv[1]); names = set(z.namelist()); err, warn = [], []
+first = z.infolist()[0]
+if first.filename != "mimetype": err.append("mimetype must be the first entry")
+elif first.compress_type != zipfile.ZIP_STORED: err.append("mimetype must be stored, not compressed")
+else:
+    z.fp.seek(first.header_offset + 28)
+    if int.from_bytes(z.fp.read(2), "little"): err.append("mimetype must have no extra field")
+    if z.read("mimetype") != b"application/vnd.portableweb+zip": err.append("mimetype text must be exactly application/vnd.portableweb+zip")
+try: m = json.loads(z.read("manifest.json"))
+except Exception as e: sys.exit(f"error: manifest.json missing or not JSON ({e})")
+if str(m.get("spec_version")) != "0.2": err.append('spec_version must be "0.2"')
+mid = str(m.get("id", ""))
+if not re.fullmatch(r"[a-z0-9]+(\.[a-z0-9-]+)+", mid): err.append("id must be lowercase reverse-domain")
+elif re.match(r"(org|com|net)\.example\.", mid): warn.append("id uses example.*: use a domain the user controls or me.<name>.<app>")
+if not re.fullmatch(r"\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)*", str(m.get("version", ""))): err.append("version must be SemVer, e.g. 1.0.0")
+if not 1 <= len(str(m.get("title") or "")) <= 200: err.append("title must be 1-200 characters")
+if m.get("entry") not in names: err.append("entry file is missing from the bundle")
+if "created" not in m: warn.append('no "created" date (ISO 8601, when this version was made)')
+icons = m.get("icons") or []
+err += [f"icon {i.get('src')} is missing" for i in icons if i.get("src") not in names]
+if not any("512" in str(i.get("sizes")) and str(i.get("src")).lower().endswith(".png") for i in icons): warn.append("no 512x512 PNG icon")
+for sec in ("document", "retained"):
+    for pats in ((m.get("storage") or {}) if isinstance(m.get("storage"), dict) else {}).get(sec, {}).values():
+        if "*" in pats: err.append(f'storage.{sec}: a bare "*" is not allowed')
+perms = m.get("permissions") or {}
+warn += [f"permission {k} has no justification" for k, v in perms.items() if v is True or (isinstance(v, dict) and not v.get("justification"))]
+uses = {"camera": r"getUserMedia\s*\(\s*\{[^}]*video", "microphone": r"getUserMedia\s*\(\s*\{[^}]*audio",
+        "geolocation": r"navigator\.geolocation", "nearby": r"portableweb\??\.\s*nearby",
+        "internet": r"\bfetch\s*\(\s*['\"`]https?://|new\s+WebSocket\s*\(\s*['\"`]wss?://|XMLHttpRequest",
+        "notifications": r"\bNotification\b", "clipboard_read": r"clipboard\s*\.\s*read(Text)?\s*\("}
+for n in sorted(names):
+    if n.startswith("userdata/") or not re.search(r"\.(html?|m?js|css)$", n, re.I): continue
+    t = z.read(n).decode("utf-8", "replace")
+    if re.search(r"<script[^>]+src\s*=\s*['\"](https?:)?//", t, re.I): warn.append(f"{n}: remote script never loads; bundle it locally")
+    if re.search(r"<link[^>]+href\s*=\s*['\"](https?:)?//", t, re.I): warn.append(f"{n}: remote stylesheet or font; bundle it locally")
+    if re.search(r"<iframe\b", t, re.I): warn.append(f"{n}: <iframe> is not allowed")
+    if re.search(r"\beval\s*\(|new\s+Function\s*\(", t): warn.append(f"{n}: eval / new Function is blocked")
+    if re.search(r"(?:\bwindow\.|(?<![\w$.]))(?:alert|confirm|prompt)\s*\(", t): warn.append(f"{n}: use an in-page <dialog>, not alert/confirm/prompt")
+    warn += [f"{n}: uses {p} but the manifest doesn't declare it" for p, rx in uses.items() if p not in perms and re.search(rx, t)]
+for e in err: print("error:  ", e)
+for w in dict.fromkeys(warn): print("warning:", w)
+print("self-check:", "FAILED" if err else "ok", f"({len(err)} errors, {len(set(warn))} warnings) — the full check is pweb.py")
+sys.exit(1 if err else 0)
+```
+
 ## Checklist
 
 - [ ] `mimetype` first and uncompressed; `manifest.json` with the five
@@ -251,5 +311,6 @@ zip -X -r ../my-app.pweb . -x mimetype -x '.*' -x '__MACOSX/*'
 - [ ] Nearby: host is the referee, the code is shown on both sides, a
       one-device fallback exists.
 - [ ] Editing: same `id`, higher `version`, `userdata/` kept.
+- [ ] Checked with `pweb.py validate` or the self-check: no errors.
 - [ ] Told the user what it does, its `id`, its permissions, where data is
       saved, and that viewers are at portableweb.org/viewers.
